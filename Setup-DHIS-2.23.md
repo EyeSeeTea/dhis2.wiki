@@ -56,4 +56,4 @@ $ npm start
 $ Go to localhost:8081
 ```
 
-Note: I had to edit `dhsi2-gis/webpack-base-config.js` to change a hardcoded path that was left by the developers (inadvertently, I guess): `path.resolve('/Users/bjornadm/Sites/dhis2-gis-api/src/')` -> `path.resolve('../dhis2-gis-api/src')`. Issue: dhis2/dhis2-gis#112
+Note: I had to edit `dhsi2-gis/webpack-base-config.js` to change a hardcoded path that was left by the developers (inadvertently, I guess): `path.resolve('/Users/bjornadm/Sites/dhis2-gis-api/src/')` -> `path.resolve('../dhis2-gis-api/src')`. Issue: https://github.com/dhis2/dhis2-gis/issues/112
