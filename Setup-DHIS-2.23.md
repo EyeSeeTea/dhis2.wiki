@@ -33,7 +33,7 @@ $ npm start
 
 And then you should see the app at `localhost:8081`. Note that changes on *dhis-web-pivot* will be applied at the moment. Changes on *d2-analysis*, however, wilñl need a rebuild of *d2-analysis* and a restart of the *web-pivot* server (maybe there is a workaround, we haven't found it at this moment).
 
-## Setup of dhis2-gis
+## Setup of *dhis2-gis*
 
 Similarly to *web-pivot* this module may require the latest github version of *dhis2-gis-api* to work, so we'll need to create a link:
 
@@ -56,4 +56,4 @@ $ npm start
 $ Go to localhost:8081
 ```
 
-Note: I had to edit `dhsi2-gis/webpack-base-config.js` to change a hardcoded path that was left by the developers (inadvertently, I guess): `path.resolve('/Users/bjornadm/Sites/dhis2-gis-api/src/')` -> `path.resolve('../dhis2-gis-api/src')`
+Note: I had to edit `dhsi2-gis/webpack-base-config.js` to change a hardcoded path that was left by the developers (inadvertently, I guess): `path.resolve('/Users/bjornadm/Sites/dhis2-gis-api/src/')` -> `path.resolve('../dhis2-gis-api/src')`. Issue: dhis2/dhis2-gis#112
