@@ -10,24 +10,50 @@ Webapps on development run on their own server and connect to http://localhost:8
 0. Access
 0. CORS whitelist: Add *http://localhost:8081*
 
-## Setup of webapps
+## Setup of *web-pivot*
 
-An example of how to work with the *web-pivot* which heavily depends on *d2-analysis*. Steps:
+The webapp *web-pivot* depends on *d2-analysis* and the released npm package might not be (at this moment it's not) synced with the code in github. So we need to instruct *npm* to use the local *d2-analysis*:
 
 ```
 $ git clone https://github.com/EyeSeeTea/dhis2
 $ cd dhis2
 $ git submodule update
 $ cd webapps/dhis-d2-analysis
+$ npm install
 $ sudo npm link
 $ cd ../dhis-web-pivot
+$ npm install
 $ rm -rf node_modules/d2-analysis
 $ sudo npm link d2-analysis
 $ cd ../dhis-d2-analysis 
 $ sudo npm run build
 $ cd ../dhis-web-pivot
 $ npm start
+```
+
+And then you should see the app at `localhost:8081`. Note that changes on *dhis-web-pivot* will be applied at the moment. Changes on *d2-analysis*, however, wilñl need a rebuild of *d2-analysis* and a restart of the *web-pivot* server (maybe there is a workaround, we haven't found it at this moment).
+
+## Setup of dhis2-gis
+
+Similarly to *web-pivot* this module may require the latest github version of *dhis2-gis-api* to work, so we'll need to create a link:
+
+```
+$ git clone https://github.com/EyeSeeTea/dhis2
+$ cd dhis2
+$ git submodule update
+$ cd webapps/dhis2-gis-api
+$ npm install
+$ sudo npm link
+$ cd ../dhis2-gis
+$ # edit webpack-base-config.js if necessary, see note below.
+$ npm install
+$ rm -rf node_modules/dhs2-gis-api
+$ sudo npm link dhis2-gis-api
+$ cd ../dhis2-gis-api 
+$ sudo npm run build
+$ cd ../dhis2-gis
+$ npm start
 $ Go to localhost:8081
 ```
 
-Note that changes on *dhis-web-pivot* will be applied at the moment. Changes on *d2-analysis*, however, needs a rebuild of *d2-analysis* and a restart of the server in *web-pivot* (maybe there is a workaround, we haven't found it at this moment).
+Note: I had to edit `dhsi2-gis/webpack-base-config.js` to change a hardcoded path that was left by the developers (inadvertently, I guess): `path.resolve('/Users/bjornadm/Sites/dhis2-gis-api/src/')` -> `path.resolve('../dhis2-gis-api/src')`
