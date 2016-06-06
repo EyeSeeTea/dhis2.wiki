@@ -1,6 +1,6 @@
 # Compile
 
-See https://www.dhis2.org/development for a full explanation, but this should owrk:
+See https://www.dhis2.org/development for a full explanation, but this should work:
 
 ```
 $ cd dhis2/dhis-2
@@ -35,6 +35,8 @@ connection.schema = update
 # Encryption password (sensitive)
 #encryption.password = xxxx
 ```
+
+To start the server (port 8080):
 
 ```
 $ cd dhis-web/dhis-web-portal
@@ -74,7 +76,7 @@ $ cd ../dhis-web-pivot
 $ npm start
 ```
 
-And then you should see the app at `localhost:8081`. Note that changes on *dhis-web-pivot* will be applied at the moment. Changes on *d2-analysis*, however, wilñl need a rebuild of *d2-analysis* and a restart of the *web-pivot* server (maybe there is a workaround, we haven't found it at this moment).
+And then you should see the app at `localhost:8081`. Note that changes on *dhis-web-pivot* will be applied at the moment. Changes on *d2-analysis*, however, requires rebuilding *d2-analysis* and restarting the *web-pivot* server (maybe there is a workaround, I haven't found it at this moment).
 
 ## Setup of *dhis2-gis*
 
@@ -99,7 +101,7 @@ $ npm start
 $ Go to localhost:8081
 ```
 
-Note: 
+Notes: 
 
 0. I had to edit `dhsi2-gis/webpack-base-config.js` to change a hardcoded path that was left by the developers (inadvertently, I guess): `path.resolve('/Users/bjornadm/Sites/dhis2-gis-api/src/')` -> `path.resolve('../dhis2-gis-api/src')`. Issue: https://github.com/dhis2/dhis2-gis/issues/112
 
