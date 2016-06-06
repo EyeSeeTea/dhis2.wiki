@@ -2,10 +2,12 @@
 
 See https://www.dhis2.org/development for a full explanation, but this should owrk:
 
+```
 $ cd dhis2/dhis-2
 $ mvn clean install -DskipTests=true
 $ cd dhis-web
 $ mvn clean install -DskipTests=true
+```
 
 # Run
 
@@ -34,8 +36,10 @@ connection.schema = update
 #encryption.password = xxxx
 ```
 
+```
 $ cd dhis-web/dhis-web-portal
 $ DHIS2_HOME=/path/to/directory/containing/dhis.conf/ mvn jetty:run-war
+```
 
 # Working with webapps
 
