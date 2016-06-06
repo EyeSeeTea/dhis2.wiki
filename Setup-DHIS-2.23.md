@@ -1,3 +1,42 @@
+# Compile
+
+See https://www.dhis2.org/development for a full explanation, but this should owrk:
+
+$ cd dhis2/dhis-2
+$ mvn clean install -DskipTests=true
+$ cd dhis-web
+$ mvn clean install -DskipTests=true
+
+# Run
+
+Create your `dhis.conf`, for example:
+
+```
+# Hibernate SQL dialect
+connection.dialect = org.hibernate.dialect.PostgreSQLDialect
+
+# JDBC driver class
+connection.driver_class = org.postgresql.Driver
+
+# JDBC driver connection URL
+connection.url = jdbc:postgresql:dhis2
+
+# Database username
+connection.username = dhis
+
+# Database password
+connection.password =
+
+# Database schema behavior, can be validate, update, create, create-drop
+connection.schema = update
+
+# Encryption password (sensitive)
+#encryption.password = xxxx
+```
+
+$ cd dhis-web/dhis-web-portal
+$ DHIS2_HOME=/path/to/directory/containing/dhis.conf/ mvn jetty:run-war
+
 # Working with webapps
 
 A major change from 2.22 to 2.23 was the modularization of several webapps, which now have their own repository. Follow those steps to complete the setup.
@@ -56,4 +95,8 @@ $ npm start
 $ Go to localhost:8081
 ```
 
-Note: I had to edit `dhsi2-gis/webpack-base-config.js` to change a hardcoded path that was left by the developers (inadvertently, I guess): `path.resolve('/Users/bjornadm/Sites/dhis2-gis-api/src/')` -> `path.resolve('../dhis2-gis-api/src')`. Issue: https://github.com/dhis2/dhis2-gis/issues/112
+Note: 
+
+0. I had to edit `dhsi2-gis/webpack-base-config.js` to change a hardcoded path that was left by the developers (inadvertently, I guess): `path.resolve('/Users/bjornadm/Sites/dhis2-gis-api/src/')` -> `path.resolve('../dhis2-gis-api/src')`. Issue: https://github.com/dhis2/dhis2-gis/issues/112
+
+0. If you have to work with many webapps at the same time you can change locally the server port (see file `webpack.config.js`).
