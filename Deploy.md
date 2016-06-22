@@ -6,12 +6,8 @@ By default, the build process of dhis2 will use the JAR packages published. To c
 
 0. `dhis-2/dhis-web/dhis-web-apps/pom.xml`: Change version for `dhis-app-pivot` to `<version>${apps.version}-EYESEETEA</version>`
 
-0. Build web-pivot JAR: This will create a JAR file in the `target` directory.
+0. Build web-pivot JAR: This will create a JAR file in the `target` directory: `$ npm run build && mvn install`
 
-`$ npm run build && mvn install`
-
-0. Install the custom JAR to the local maven repository:
-
-`$ mvn install:install-file -DgroupId=org.hisp.dhis -DartifactId=dhis-app-pivot -Dversion=2.23-SNAPSHOT-EYESEETEA -Dpackaging=jar -Dfile=target/dhis-app-pivot-2.23-SNAPSHOT-EYESEETEA.jar`
+0. Install the custom JAR to the local maven repository: `$ mvn install:install-file -DgroupId=org.hisp.dhis -DartifactId=dhis-app-pivot -Dversion=2.23-SNAPSHOT-EYESEETEA -Dpackaging=jar -Dfile=target/dhis-app-pivot-2.23-SNAPSHOT-EYESEETEA.jar`
 
 0. Finally, build the war with the usual commands (https://github.com/EyeSeeTea/dhis2/wiki/Setup-DHIS-2.23)
