@@ -1,4 +1,4 @@
-## Add 4 new periods to dhis-web-pivot 
+## Add new periods to dhis-web-pivot 
 
 Adds periods WEEKS_THIS_YEAR, MONTHS_THIS_YEAR, BIMONTHS_THIS_YEAR, QUARTERS_THIS_YEAR to tab *Periods*.
 
@@ -16,7 +16,7 @@ The dhis-web-visualizer webapp is part of dhis-2.23 (`dhis-2/dhis-web/dhis-web-a
 
 ![](https://raw.githubusercontent.com/wiki/EyeSeeTea/dhis2/images/dhis2-web-visualizer-periods.png)
 
-## Add optional column *cumulative totals*
+## Add options *row/column cumulative totals* to web-pivot
 
 Add new options *row cumulative totals* and *column cumulative totals*. Those values are persisted (reporttable.reporttable and reporttable.rowcumulativetotals)
 
@@ -24,7 +24,7 @@ Add new options *row cumulative totals* and *column cumulative totals*. Those va
 
 ![](https://raw.githubusercontent.com/wiki/EyeSeeTea/dhis2/images/dhis-web-pivot-cumulative-show.png)
 
-## Add background colour to map-legends
+## Add background colour to map-legends (dhis-gis, dhis-web-pivot)
 
 Adds a new colour selector at dhis2-gis -> Legends for the background colour. 
 
@@ -36,13 +36,11 @@ Now this new colour is used in web pivot to render the background of a cell in w
 
 ![](https://raw.githubusercontent.com/wiki/EyeSeeTea/dhis2/images/dhis-pivot-render-table-with-background.png)
 
-Notes:
-
-* "Legends" are in fact "Map-legends", even though they are later used in web-pivot as font color.
+Notes that "Legends" are in fact "map legends", even though they are later used in other apps as web-pivot or web-visualizer.
 
 ## Support attribute-option-combo in data elements.
 
-Currently, you can reference a dataelement in in indicator with that syntax:
+Currently, you can reference a data-element in in indicator with that syntax:
 
 * `#{el-uid}`
 
@@ -50,16 +48,11 @@ You can also filter data elements that have a certain category-option-combo:
 
 * `#{el-uid.category-option-combo-uid}`
 
-The changes applied now allow you to further filter by the attribute option combo associated with the dataset:
+The changes applied allow now you to further filter by the attribute option combo associated with the dataset:
 
 * `#{el-uid.category-option-combo-uid.attribute-option-combo-uid}`
 
-* There were two ways to implement this:
-
-0. Create a new operand that had those 3 fields.
-0. Use `DataElementOperand.java` adding the new field (`attributeOptionCombo`).
-
-For simplicity we have taken the second option. 
+* There were two ways to implement this, either create a new operand that had those 3 fields or reuse `DataElementOperand.java` adding the new field (`attributeOptionCombo`). For simplicity we have taken the second option. 
 
 ![](https://raw.githubusercontent.com/wiki/EyeSeeTea/dhis2/images/dhis-web-maintenance-dataset.png)
 
