@@ -16,18 +16,51 @@ The dhis-web-visualizer webapp is part of dhis-2.23 (`dhis-2/dhis-web/dhis-web-a
 
 ## Add optional column *cumulative totals*
 
-Add new options *row cumulative totals* and *column cumulative totals*. Those values are persisted.
+Add new options *row cumulative totals* and *column cumulative totals*. Those values are persisted (reporttable.reporttable and reporttable.rowcumulativetotals)
 
 ![](https://raw.githubusercontent.com/wiki/EyeSeeTea/dhis2/images/dhis-web-pivot-cumulative-options.png)
 
 ![](https://raw.githubusercontent.com/wiki/EyeSeeTea/dhis2/images/dhis-web-pivot-cumulative-show.png)
 
-## Add background color to map-legends
+## Add background colour to map-legends
 
 Adds a new colour selector at dhis2-gis -> Legends for the background colour. 
 
-Now this new colour is used in web pivot to render the background of a cell.
+![](https://raw.githubusercontent.com/wiki/EyeSeeTea/dhis2/images/dhis-gis-background-option.png.png)
+
+Now this new colour is used in web pivot to render the background of a cell in web-pivot.
+
+![](https://raw.githubusercontent.com/wiki/EyeSeeTea/dhis2/images/dhis-pivot-select-legend-set.png)
+
+![](https://raw.githubusercontent.com/wiki/EyeSeeTea/dhis2/images/dhis-pivot-render-table-with-background.png)
 
 Notes:
 
 * "Legends" are in fact "Map-legends", even though they are later used in web-pivot as font color.
+
+## Support attribute-option-combo in data elements.
+
+Currently, you can reference a dataelement in in indicator with that syntax:
+
+* `#{el-uid}`
+
+You can also filter data elements that have a certain category-option-combo:
+
+* `#{el-uid.category-option-combo-uid}`
+
+The changes applied now allow you to further filter by the attribute option combo associated with the dataset:
+
+* `#{el-uid.category-option-combo-uid.attribute-option-combo-uid}`
+
+* There were two ways to implement this:
+
+0. Create a new operand that had those 3 fields.
+0. Use `DataElementOperand.java` adding the new field (`attributeOptionCombo`).
+
+For simplicity we have taken the second option. 
+
+![](https://raw.githubusercontent.com/wiki/EyeSeeTea/dhis2/images/dhis-web-maintenance-dataset.png)
+
+![](https://raw.githubusercontent.com/wiki/EyeSeeTea/dhis2/images/dhis-web-dataentry.png)
+
+![](https://raw.githubusercontent.com/wiki/EyeSeeTea/dhis2/images/dhis-indicator.png)
