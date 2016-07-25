@@ -2,7 +2,9 @@
 
 Adds periods WEEKS_THIS_YEAR, MONTHS_THIS_YEAR, BIMONTHS_THIS_YEAR, QUARTERS_THIS_YEAR to tab *Periods*.
 
-[dhis-api](https://www.dhis2.org/download/apidocs/org/hisp/dhis/period/RelativePeriods.html) already implements those four **_this_year* periods, so we only need to modify the Javascript part. The [web-pivot](https://github.com/EyeSeeTea/dhis2-pivot/) is a separated webapp and depends upon another package: [dhis-d2-analysis](https://github.com/EyeSeeTea/d2-analysis). Translations have been added in `dhis-web-pivot/i18n`, but the list of periods are located in `dhis-d2-analysis`.
+[dhis-api](https://www.dhis2.org/download/apidocs/org/hisp/dhis/period/RelativePeriods.html) already implements two of those **_this_year* periods (MONTHS_THIS_YEAR, QUARTER_THIS_YEAR), but it was necessary to implement WEEKS_THIS_YEAR and BIMONTHS_THIS_YEAR.
+
+We also need to change some webapps. The [web-pivot](https://github.com/EyeSeeTea/dhis2-pivot/) is a separated webapp and depends upon [dhis-d2-analysis](https://github.com/EyeSeeTea/d2-analysis). Translations are located at `dhis-web-pivot/i18n`, but the list of periods is located in `dhis-d2-analysis`.
 
 Note that the default behaviour of the API is to return values for the future (zeros), not -as one would expect- to return values to the present day. 
 
