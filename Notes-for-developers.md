@@ -1,28 +1,28 @@
-## Run tests for the whole DHIS package
+## Running tests for the whole package
 
 ```
 $ cd dhis-2
 $ mvn test
-$ mvn test -f -f dhis-api/pom.xml
-$ mvn test -f -f dhis-services/pom.xml
-$ mvn test -f -f dhis-support/pom.xml
-$ mvn test -f -f dhis-web/pom.xml
+$ mvn test -f dhis-api/pom.xml
+$ mvn test -f dhis-services/pom.xml
+$ mvn test -f dhis-support/pom.xml
+$ mvn test -f dhis-web/pom.xml
 ```
 
-## Add fields to SQL database
+## Adding fields to SQL database
 
-0. Locate the appropriate class in `dhis-2/dhis-api/src/main/java/org/hisp/dhis` and add the option (a private variable + getter + setter). Check any of the existing options for more details on the implementation, it should be pretty straightforward.
+* Locate the appropriate class in `dhis-2/dhis-api/src/main/java/org/hisp/dhis` and add the option(s) (a private variable + getter + setter). Check any of the existing options for more details on the implementation, it should be pretty straightforward.
 
-0. Locate the hibernate .hbm.xml file (`dhis-2/dhis-services/dhis-service-core/src/main/resources/org/hisp/dhis/chart/hibernate`) for the class and add the new property.
+* Locate the hibernate .hbm.xml file (`dhis-2/dhis-services/dhis-service-core/src/main/resources/org/hisp/dhis/chart/hibernate`) for the class and add the new property.
 
-0. Add to [TableAlteror.java](https://github.com/EyeSeeTea/dhis2/blob/master/dhis-2/dhis-services/dhis-service-core/src/main/java/org/hisp/dhis/startup/TableAlteror.java) the default value for new property. You need this step to avoid `NULL` values for the existing rows, you will probably get an error hibernate otherwise.
+* Add to [TableAlteror.java](https://github.com/EyeSeeTea/dhis2/blob/master/dhis-2/dhis-services/dhis-service-core/src/main/java/org/hisp/dhis/startup/TableAlteror.java) the default value for new property. You need this step to avoid `NULL` values for the existing rows, you will probably get an error hibernate otherwise.
 
-It's not necessary to create migration SQL scripts, once the server is reloaded, hibernate will see the new property, add it to the DB and run the TableAlteror code to set it to a sane default value for existing records.
+It's not necessary to create migration SQL scripts: once the server is reloaded, hibernate will see the new property, add it to the DB and run the TableAlteror code to set it to a sane default value for existing records.
 
 ## Use a custom webapp
 
-0. Clone the dhis repository to your user. For example: https://github.com/dhis2/dhis2-pivot -> https://github.com/EyeSeeTea/dhis2-pivot.
-0. Edit `.gitmodules` and set the forked repository:
+* Clone the dhis repository to your user. For example: https://github.com/dhis2/dhis2-pivot -> https://github.com/EyeSeeTea/dhis2-pivot.
+* Edit `.gitmodules` and set the forked repository:
 
 ```
 [submodule "webapps/dhis-web-pivot"]
@@ -30,9 +30,9 @@ It's not necessary to create migration SQL scripts, once the server is reloaded,
     url = https://github.com/EyeSeeTea/dhis2-pivot
 ```
 
-0. `git submodule sync`
+* `git submodule sync`
 
-0. You have to use a different version in the `pom.xml` of your webapp:
+* You have to use a different version in the `pom.xml` of your webapp:
 
 ```
 --- webapps/dhis-web-pivot/pom.xml
@@ -52,7 +52,7 @@ $ npm run build
 $ mvn install install:install-file -DgroupId=org.hisp.dhis -DartifactId=dhis-app-pivot -Dversion=2.23-SNAPSHOT-EYESEETEA -Dpackaging=jar -Dfile=target/dhis-app-pivot-2.23-SNAPSHOT-EYESEETEA.jar
 ```
 
-0. And instruct the dhis main app to use this new version of the package:
+* And finally instruct the dhis main app to use this new version of the package:
 
 ```
 --- dhis-2/dhis-web/dhis-web-apps/pom.xml
@@ -154,7 +154,11 @@ Notes:
 
 0. If you have to work with many webapps at the same time you can change locally the server port (see file `webpack.config.js`).
 
-## About the task to add attribute-combo-option to indicators
+## Dashboard & webapps
+
+After you have made a change in any webapp (internal or external), always make sure it also works then it's used as a widget in a dashboard (web-pivot, charts, etc). Sometimes the functionally is well modularized, but in some packages you need to replicate the changes to some (usually almost identical) Javascript files.
+
+## The attribute-combo-option task
 
 See https://github.com/EyeSeeTea/dhis2/commit/bab6146e for a full diff of the changes applied.
 
@@ -169,4 +173,4 @@ Perhaps on the most cryptic additions to the code is the grouped (operandsGroupe
 
 https://github.com/EyeSeeTea/dhis2/blob/92aa59dae18a04f02203caf2b757b6fbbc7f9985/dhis-2/dhis-services/dhis-service-analytics/src/main/java/org/hisp/dhis/analytics/data/DefaultAnalyticsService.java
 
-The reason is that the query performed must be homogeneous. Either they have category-option-combo or the have both category-option-combo and attribute-option-combo. Otherwise the query planner will raise an error regarding null values.
+The reason is that the query performed must be homogeneous. Either it has only category-option-combo or it has both category-option-combo and attribute-option-combo. Otherwise the query planner will raise an error complianing about null values.
