@@ -158,10 +158,15 @@ Notes:
 
 See https://github.com/EyeSeeTea/dhis2/commit/bab6146e for a full diff of the changes applied.
 
-* There were two ways of implementing this: 1) create a new operand that had those 3 fields, or 2) reuse the class `DataElementOperand.java` (which encapsulates element/category-option-combo) adding this new field (`attributeOptionCombo`). For simplicity we have taken the second option (so this option is optional).
+There were two ways of implementing this feature: 
+
+1. create a new operand that had those 3 fields
+2. reuse the class `DataElementOperand.java` (which encapsulates element/category-option-combo) adding this new field (`attributeOptionCombo`). 
+
+For simplicity we have taken the second option.
 
 Perhaps on the most cryptic additions to the code is the grouped (operandsGroupedByAttributePresence) performed here:
 
 https://github.com/EyeSeeTea/dhis2/blob/92aa59dae18a04f02203caf2b757b6fbbc7f9985/dhis-2/dhis-services/dhis-service-analytics/src/main/java/org/hisp/dhis/analytics/data/DefaultAnalyticsService.java
 
-The reason is that the query performed must be homogeneous. Either they have category-option-combo or the have both category-option-combo and attribute-option-combo. 
+The reason is that the query performed must be homogeneous. Either they have category-option-combo or the have both category-option-combo and attribute-option-combo. Otherwise the query planner will raise an error regarding null values.
