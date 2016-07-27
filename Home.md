@@ -8,4 +8,7 @@ This is the main page of the dhis2 wiki:
 # Custom code
 
 * [Modifications to DHIS2](https://github.com/EyeSeeTea/dhis2/wiki/Modifications-to-DHIS2)
-* [Notes for developers](https://github.com/EyeSeeTea/dhis2/wiki/Notes-for-developers)
+
+# Developers
+
+* [Miscellaneous notes for developers](https://github.com/EyeSeeTea/dhis2/wiki/Notes-for-developers)
