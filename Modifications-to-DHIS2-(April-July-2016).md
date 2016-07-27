@@ -28,9 +28,9 @@ The new options are *row cumulative totals* and *column cumulative totals*. Thos
 
 Added option `chart.cumulative[boolean]` to the API. Added option to client: "Show cumulative values". Now all Y-dimensions are rendered showing cumulative values.
 
-![](https://raw.githubusercontent.com/wiki/EyeSeeTea/dhis2/images/dhis-web-visualizer-cumulative.png)
-
 ![](https://raw.githubusercontent.com/wiki/EyeSeeTea/dhis2/images/dhis-web-visualizer-new-option.png)
+
+![](https://raw.githubusercontent.com/wiki/EyeSeeTea/dhis2/images/dhis-web-visualizer-cumulative.png)
 
 ## Add background colour to web-pivot
 
