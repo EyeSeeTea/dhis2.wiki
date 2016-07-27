@@ -156,7 +156,7 @@ Notes:
 
 ## About the task to add attribute-combo-option to indicators
 
-See bab6146e for a full diff of the changes applied.
+See https://github.com/EyeSeeTea/dhis2/commit/bab6146e for a full diff of the changes applied.
 
 * There were two ways of implementing this: 1) create a new operand that had those 3 fields, or 2) reuse the class `DataElementOperand.java` (which encapsulates element/category-option-combo) adding this new field (`attributeOptionCombo`). For simplicity we have taken the second option (so this option is optional).
 
