@@ -10,7 +10,7 @@ Note that the default behaviour of the API is to return values for the future (z
 
 ![](https://raw.githubusercontent.com/wiki/EyeSeeTea/dhis2/images/dhis2-web-pivot-periods.png)
 
-## Add 4 new periods to dhis-web-visualizer
+## Add new periods to dhis-web-visualizer
 
 The webapp `dhis-web-visualizer`is part of dhis-2.23 (`dhis-2/dhis-web/dhis-web-apps/src/main/webapp/dhis-web-visualizer`). The modification required is very similar to the changes we applied to dhis-web-pivot: translations (`i18n/*.properties`) and adding the checkboxes (`scripts/app.js`).
 
@@ -24,7 +24,15 @@ The new options are *row cumulative totals* and *column cumulative totals*. Thos
 
 ![](https://raw.githubusercontent.com/wiki/EyeSeeTea/dhis2/images/dhis-web-pivot-cumulative-show.png)
 
-## Add background colour to web-pivot.
+## Add options *cumulative totals* to web-pivot
+
+Added option `chart.cumulative[boolean]` to the API. Added option to client: "Show cumulative values". Now all Y-dimensions are rendered showing cumulative values.
+
+![](https://raw.githubusercontent.com/wiki/EyeSeeTea/dhis2/images/dhis-web-visualizer-cumulative.png)
+
+![](https://raw.githubusercontent.com/wiki/EyeSeeTea/dhis2/images/dhis-web-visualizer-new-option.png)
+
+## Add background colour to web-pivot
 
 The legends are in fact map-legend (dhis-gis). We first added this new field to the api: `legend.bgcolor[boolean]`, added the field to the JS code of dhis-gis and finally use it to render the table in web-pivot.
 
