@@ -2,7 +2,7 @@
 
 Four new periods have been added to the tab *periods* of web-pivot: WEEKS_THIS_YEAR, MONTHS_THIS_YEAR, BIMONTHS_THIS_YEAR, QUARTERS_THIS_YEAR.
 
-[dhis](https://www.dhis2.org/download/apidocs/org/hisp/dhis/period/RelativePeriods.html) already implemented MONTHS_THIS_YEAR and QUARTER_THIS_YEAR in the API, so it was necessary to add to implement the other two.
+[dhis](https://www.dhis2.org/download/apidocs/org/hisp/dhis/period/RelativePeriods.html) already implemented MONTHS_THIS_YEAR and QUARTER_THIS_YEAR in the API, so it was necessary to implement the other two.
 
 In the client side, [web-pivot](https://github.com/EyeSeeTea/dhis2-pivot/) and [dhis-d2-analysis](https://github.com/EyeSeeTea/d2-analysis) were modified to add the new periods. Translations are located at `dhis-web-pivot/i18n`, and the checkboxes are located in `dhis-d2-analysis`.
 
