@@ -123,7 +123,7 @@ $ cd ../dhis-web-pivot
 $ npm start
 ```
 
-And then you should see the app at `localhost:8081`. Note that changes on *dhis-web-pivot* will be applied at the moment. Changes on *d2-analysis*, however, requires rebuilding *d2-analysis* and restarting the *web-pivot* server (maybe there is a workaround, I haven't found it at this moment).
+And then you should see the app at `localhost:8081`. Note that changes on *dhis-web-pivot* will be applied at the moment. Changes on *d2-analysis*, however, requires rebuilding *d2-analysis* and restarting the *web-pivot* server (maybe there is a workaround, I haven't found it at this moment). *d2-analysis* is a dependency of the *web-pivot* module, any update on it do not refresh the whole module. *d2-analysis* contains a set of tools, it meant to be an independent project although at the moment are quite dependent to the pivot and chart modules.
 
 ### Setup of *dhis2-gis*
 
