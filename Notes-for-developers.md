@@ -160,7 +160,7 @@ After you have made a change in any webapp (internal or external), always make s
 
 ## The attribute-combo-option task
 
-See https://github.com/EyeSeeTea/dhis2/commit/bab6146e for a full diff of the changes applied.
+See https://github.com/EyeSeeTea/dhis2/commit/bab6146e for a full diff of the changes applied. This commit contains as well the only tests develop for this project.
 
 There were two ways of implementing this feature: 
 
