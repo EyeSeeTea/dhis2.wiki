@@ -10,6 +10,8 @@ By default, the build process of dhis2 will use the JAR packages published. To c
 
 `$ npm run build && mvn install`
 
-4. Install the custom JAR to the local maven repository: `$ mvn install:install-file -DgroupId=org.hisp.dhis -DartifactId=dhis-app-pivot -Dversion=2.23-SNAPSHOT-EYESEETEA -Dpackaging=jar -Dfile=target/dhis-app-pivot-2.23-SNAPSHOT-EYESEETEA.jar`
+4. Install the custom JAR to the local maven repository: 
+
+`$ mvn install:install-file -DgroupId=org.hisp.dhis -DartifactId=dhis-app-pivot -Dversion=2.23-SNAPSHOT-EYESEETEA -Dpackaging=jar -Dfile=target/dhis-app-pivot-2.23-SNAPSHOT-EYESEETEA.jar`
 
 5. Finally, build the *war* file with the usual commands (https://github.com/EyeSeeTea/dhis2/wiki/Setup-DHIS-2.23)
